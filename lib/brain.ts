@@ -1,5 +1,10 @@
-import { Color, Vector3, CanvasTexture } from "three";
-
+import {
+  Color,
+  Vector3,
+  CanvasTexture,
+  BufferGeometry,
+  BufferAttribute,
+} from "three";
 // ---- Mindfluence design tokens (electric teal / near-black) ----
 // See /docs/design-tokens.md for the full rationale.
 export const TOKENS = {
@@ -166,4 +171,59 @@ export function makeDotTexture(): CanvasTexture {
   const tex = new CanvasTexture(canvas);
   tex.needsUpdate = true;
   return tex;
+}
+export function createBrainSurface() {
+  const geometry = new BufferGeometry();
+  const positions: number[] = [];
+  const indices: number[] = [];
+
+  const segments = 96;
+  const rings = 64;
+
+  for (let i = 0; i <= rings; i++) {
+    const v = i / rings;
+    const phi = v * Math.PI;
+
+    for (let j = 0; j <= segments; j++) {
+      const u = j / segments;
+      const theta = u * Math.PI * 2;
+
+      const x = Math.sin(phi) * Math.cos(theta);
+      const y = Math.cos(phi);
+      const z = Math.sin(phi) * Math.sin(theta);
+
+      const fold =
+        Math.sin(y * 14 + z * 5) * 0.035 +
+        Math.sin(y * 21 - z * 8) * 0.022 +
+        Math.cos(z * 17 + y * 7) * 0.018;
+
+      const radius = 1 + fold;
+
+      positions.push(
+        x * 1.55 * radius,
+        y * 1.05 * radius,
+        z * 1.15 * radius
+      );
+    }
+  }
+
+  for (let i = 0; i < rings; i++) {
+    for (let j = 0; j < segments; j++) {
+      const a = i * (segments + 1) + j;
+      const b = a + segments + 1;
+
+      indices.push(a, b, a + 1);
+      indices.push(b, b + 1, a + 1);
+    }
+  }
+
+  geometry.setAttribute(
+    "position",
+    new BufferAttribute(new Float32Array(positions), 3)
+  );
+
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  return geometry;
 }
