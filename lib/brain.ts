@@ -52,9 +52,6 @@ export function sampleBrainPoint(): Vector3 {
   let y = vertical;
   let z = radial * Math.sin(angle);
 
-  const hemisphere = x >= 0 ? 1 : -1;
-  const ax = Math.abs(x);
-
   // Organic cortical folds.
   const folds =
     Math.sin(y * 11 + z * 4) * 0.035 +
@@ -68,12 +65,8 @@ export function sampleBrainPoint(): Vector3 {
 
   const surface = 1 + folds + groove;
 
-  // Form two rounded hemispheres with a central longitudinal groove.
-x = hemisphere * (
-  ax * rx * surface +
-  0.05 +
-  Math.exp(-ax * 8) * 0.025
-);
+// Keep both hemispheres close together as one continuous brain.
+x = x * rx * surface;
 
   // Give the upper cortex a fuller, more natural contour.
   const upper = Math.max(0, y);
