@@ -69,11 +69,11 @@ export function sampleBrainPoint(): Vector3 {
   const surface = 1 + folds + groove;
 
   // Form two rounded hemispheres with a central longitudinal groove.
-  x = hemisphere * (
-    ax * rx * surface +
-    0.24 +
-    Math.exp(-ax * 8) * 0.12
-  );
+x = hemisphere * (
+  ax * rx * surface +
+  0.05 +
+  Math.exp(-ax * 8) * 0.025
+);
 
   // Give the upper cortex a fuller, more natural contour.
   const upper = Math.max(0, y);
