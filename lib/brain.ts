@@ -43,59 +43,59 @@ export function sampleBrainPoint(): Vector3 {
   const ry = 1.05;
   const rz = 1.15;
 
-  let x = 0;
-  let y = 0;
-  let z = 0;
+  // Sample points across the spherical surface.
+  const vertical = Math.random() * 2 - 1;
+  const angle = Math.random() * Math.PI * 2;
+  const radial = Math.sqrt(1 - vertical * vertical);
 
-  for (let tries = 0; tries < 80; tries++) {
-    x = Math.random() * 2 - 1;
-    y = Math.random() * 2 - 1;
-    z = Math.random() * 2 - 1;
-
-    if (x * x + y * y + z * z <= 1) break;
-  }
+  let x = radial * Math.cos(angle);
+  let y = vertical;
+  let z = radial * Math.sin(angle);
 
   const hemisphere = x >= 0 ? 1 : -1;
   const ax = Math.abs(x);
 
-  // Create two distinct cerebral hemispheres.
- x = hemisphere * (ax * rx + 0.24 + Math.exp(-ax * 8) * 0.12);
+  // Organic cortical folds.
+  const folds =
+    Math.sin(y * 11 + z * 4) * 0.035 +
+    Math.sin(y * 17 - z * 6) * 0.022 +
+    Math.cos(z * 13 + y * 5) * 0.018;
 
-  // Shape the upper and lower contours.
+  const groove =
+    Math.sin(y * 7 + z * 8) *
+    Math.cos(y * 5 - z * 4) *
+    0.018;
+
+  const surface = 1 + folds + groove;
+
+  // Form two rounded hemispheres with a central longitudinal groove.
+  x = hemisphere * (
+    ax * rx * surface +
+    0.24 +
+    Math.exp(-ax * 8) * 0.12
+  );
+
+  // Give the upper cortex a fuller, more natural contour.
   const upper = Math.max(0, y);
   const lower = Math.max(0, -y);
 
   y =
-    y * ry +
-    upper * 0.2 -
-    lower * 0.22 -
-    Math.abs(z) * 0.07;
+    y * ry * surface +
+    upper * 0.12 -
+    lower * 0.16 -
+    Math.abs(z) * 0.06;
 
-  // Give the rear a softer, tapered contour.
+  // Shape the rear of the brain.
   const rear = Math.max(0, -z);
-  z = z * rz + rear * 0.1;
-
-  // Add organic cortical folds and grooves.
-  const fold =
-    Math.sin(y * 10 + z * 3) * 0.055 +
-    Math.sin(y * 15 - z * 5) * 0.035 +
-    Math.sin(z * 12 + y * 4) * 0.025;
-
-  const groove =
-    Math.sin(y * 7 + z * 5) *
-    Math.cos(y * 4 - z * 8) *
-    0.025;
-
-  x += hemisphere * (fold + groove);
+  z = z * rz * surface + rear * 0.08;
 
   // Slightly flatten the underside.
-  if (y < -0.55) {
-    y = -0.55 - Math.random() * 0.12;
+  if (y < -0.65) {
+    y = -0.65 + (y + 0.65) * 0.35;
   }
 
   return new Vector3(x, y, z);
 }
-
 export function generateBrain(count: number) {
   const points: Vector3[] = [];
   for (let i = 0; i < count; i++) points.push(sampleBrainPoint());
