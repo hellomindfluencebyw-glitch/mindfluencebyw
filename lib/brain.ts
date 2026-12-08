@@ -59,7 +59,7 @@ export function sampleBrainPoint(): Vector3 {
   const ax = Math.abs(x);
 
   // Create two distinct cerebral hemispheres.
-  x = hemisphere * (ax * rx + 0.24);
+ x = hemisphere * (ax * rx + 0.24 + Math.exp(-ax * 8) * 0.12);
 
   // Shape the upper and lower contours.
   const upper = Math.max(0, y);
