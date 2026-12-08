@@ -58,29 +58,35 @@ export function sampleBrainPoint(): Vector3 {
   const hemisphere = x >= 0 ? 1 : -1;
   const ax = Math.abs(x);
 
-  // Two rounded hemispheres with a deeper central separation.
-  x = hemisphere * (ax * rx + 0.18);
+  // Create two distinct cerebral hemispheres.
+  x = hemisphere * (ax * rx + 0.22);
 
-  // Slightly fuller upper cortex and narrower lower brain.
+  // Shape the upper and lower contours.
   const upper = Math.max(0, y);
   const lower = Math.max(0, -y);
 
   y =
     y * ry +
-    upper * 0.16 -
-    lower * 0.18 -
-    Math.abs(z) * 0.08;
+    upper * 0.2 -
+    lower * 0.22 -
+    Math.abs(z) * 0.07;
 
-  // Give the rear/lower region a more organic taper.
+  // Give the rear a softer, tapered contour.
   const rear = Math.max(0, -z);
-  z = z * rz + rear * 0.08;
+  z = z * rz + rear * 0.1;
 
-  // Gentle irregularity so the silhouette isn't a perfect mathematical oval.
-  const wobble =
-    Math.sin(y * 5.2 + z * 2.1) * 0.045 +
-    Math.sin(z * 7.1 - y * 2.7) * 0.035;
+  // Add organic cortical folds and grooves.
+  const fold =
+    Math.sin(y * 10 + z * 3) * 0.055 +
+    Math.sin(y * 15 - z * 5) * 0.035 +
+    Math.sin(z * 12 + y * 4) * 0.025;
 
-  x += hemisphere * wobble;
+  const groove =
+    Math.sin(y * 7 + z * 5) *
+    Math.cos(y * 4 - z * 8) *
+    0.025;
+
+  x += hemisphere * (fold + groove);
 
   // Slightly flatten the underside.
   if (y < -0.55) {
