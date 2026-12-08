@@ -19,6 +19,7 @@ import {
   COLOR_TEAL_HOT,
   REGION_ANCHORS,
   generateBrain,
+  createBrainSurface,
   makeDotTexture,
 } from "@/lib/brain";
 
@@ -66,6 +67,7 @@ function Brain({
 }) {
   const { points, edges, latentEdges } = useMemo(() => generateBrain(NEURON_COUNT), []);
   const dotTexture = useMemo(() => makeDotTexture(), []);
+  const surfaceGeo = useMemo(() => createBrainSurface(), []);
   const prefersReduced = useMemo(
     () =>
       typeof window !== "undefined" &&
@@ -240,6 +242,14 @@ group.scale.setScalar(1.65 * breathe);
   }}
     >
       <points geometry={pointsGeo}>
+        <mesh geometry={surfaceGeo} renderOrder={0}>
+  <meshBasicMaterial
+    color="#0b2827"
+    transparent
+    opacity={0.32}
+    depthWrite={false}
+  />
+</mesh>
         <pointsMaterial
           size={0.1}
           map={dotTexture}
