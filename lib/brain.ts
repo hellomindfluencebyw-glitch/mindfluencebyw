@@ -68,16 +68,25 @@ const groove =
 
 // Keep both hemispheres close together as one continuous brain.
 x = x * rx * surface;
+  
+// Shape the upper cortex and lower temporal region.
+const upper = Math.max(0, y);
+const lower = Math.max(0, -y);
 
-  // Give the upper cortex a fuller, more natural contour.
-  const upper = Math.max(0, y);
-  const lower = Math.max(0, -y);
+// Fuller upper brain, gently tapered lower contour.
+const upperFullness = upper * 0.16;
+const lowerTaper = lower * 0.20;
+const sideContour = Math.abs(z) * 0.075;
 
-  y =
-    y * ry * surface +
-    upper * 0.12 -
-    lower * 0.16 -
-    Math.abs(z) * 0.06;
+y =
+  y * ry * surface +
+  upperFullness -
+  lowerTaper -
+  sideContour;
+
+// Add subtle variation to the frontal and rear contours.
+y += Math.sin(z * 3.5) * 0.025 * Math.abs(x);
+ 
 
   // Shape the rear of the brain.
   const rear = Math.max(0, -z);
