@@ -53,15 +53,16 @@ export function sampleBrainPoint(): Vector3 {
   let z = radial * Math.sin(angle);
 
   // Organic cortical folds.
-  const folds =
-    Math.sin(y * 11 + z * 4) * 0.035 +
-    Math.sin(y * 17 - z * 6) * 0.022 +
-    Math.cos(z * 13 + y * 5) * 0.018;
+ const folds =
+  Math.sin(y * 14 + z * 5) * 0.055 +
+  Math.sin(y * 21 - z * 8) * 0.035 +
+  Math.cos(z * 17 + y * 7) * 0.028 +
+  Math.sin(y * 28 + z * 11) * 0.015;
 
-  const groove =
-    Math.sin(y * 7 + z * 8) *
-    Math.cos(y * 5 - z * 4) *
-    0.018;
+const groove =
+  Math.sin(y * 9 + z * 11) *
+  Math.cos(y * 7 - z * 6) *
+  0.035;
 
   const surface = 1 + folds + groove;
 
